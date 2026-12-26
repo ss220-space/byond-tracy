@@ -16,6 +16,7 @@ A massive thanks to `mafemergency` for even making this possible. The below read
 
 | windows  | linux    |
 | -------- | -------- |
+|          | 516.1694 |
 |          | 516.1689 |
 | 516.1682 | 516.1682 |
 | 516.1681 | 516.1681 |
@@ -141,7 +142,7 @@ how the fields are found, and when the script gives up:
 
 if any check fails, the script prints why, prints no row and exits with 1. it does not guess: a wrong row crashes the server when a capture starts. then pick a closer reference build, or find the failed field by hand (`--objdump` prints the first instructions of the functions it found).
 
-`tools/test_find_offsets.sh [dir]` is the self-test: it rebuilds the rows of 516.1680, 1681, 1682 and 1689 from the build before each, checks that a wrong reference row is refused, and checks `--write`. `dir` holds `<build>/libbyond.so`; missing builds are downloaded.
+`tools/test_find_offsets.sh [dir]` is the self-test: it rebuilds the rows of 516.1680, 1681, 1682, 1689 and 1694 from the build before each, checks that a wrong reference row is refused, and checks `--write`. `dir` holds `<build>/libbyond.so`; missing builds are downloaded.
 
 windows (`byondcore.dll`, `offsets/windows.h`) is not covered.
 
