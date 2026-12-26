@@ -13,7 +13,7 @@ here=$(cd "$(dirname "$0")" && pwd)
 root=$(dirname "$here")
 header=$root/offsets/linux.h
 finder=$here/find_offsets.py
-pairs=("1679 1680" "1680 1681" "1681 1682" "1682 1689")
+pairs=("1679 1680" "1680 1681" "1681 1682" "1682 1689" "1689 1694")
 major=516
 
 tmp=$(mktemp -d)
@@ -25,7 +25,7 @@ pass() { echo "PASS  $*"; }
 bad() { echo "FAIL  $*"; fail=1; }
 
 so() { echo "$so_dir/$1/libbyond.so"; }
-for b in 1679 1680 1681 1682 1689; do
+for b in 1679 1680 1681 1682 1689 1694; do
 	if [[ ! -f $(so "$b") ]]; then
 		"$here/fetch_byond.sh" "$major.$b" "$so_dir/$b" >/dev/null || { echo "cannot fetch $major.$b" >&2; exit 1; }
 	fi
@@ -60,10 +60,10 @@ else
 	cat "$tmp/out"
 fi
 
-# 3. --write on a copy of the header without the 1689 row restores the header exactly.
+# 3. --write on a copy of the header without the 1694 row restores the header exactly.
 cp "$header" "$tmp/h"
-sed -i -E '/\[BYOND_VERSION_ADJUSTED\(1689\)\]/d; s/^#define BYOND_MAX_BUILD 1689$/#define BYOND_MAX_BUILD 1682/' "$tmp/h"
-python3 "$finder" --ref-so "$(so 1682)" --ref-build 1682 --new-so "$(so 1689)" --new-build 1689 --header "$tmp/h" --write >/dev/null 2>&1
+sed -i -E '/\[BYOND_VERSION_ADJUSTED\(1694\)\]/d; s/^#define BYOND_MAX_BUILD 1694$/#define BYOND_MAX_BUILD 1689/' "$tmp/h"
+python3 "$finder" --ref-so "$(so 1689)" --ref-build 1689 --new-so "$(so 1694)" --new-build 1694 --header "$tmp/h" --write >/dev/null 2>&1
 if cmp -s "$tmp/h" "$header"; then
 	pass "--write inserts the row and raises BYOND_MAX_BUILD"
 else
